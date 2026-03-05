@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Chat Gemini</title>
+</head>
+<body>
+    <h2>Pergunte ao Gemini</h2>
+    <input type="text" id="prompt" placeholder="Digite algo...">
+    <button onclick="enviar()">Enviar</button>
+    
+    <p id="resultado">A resposta aparecerá aqui...</p>
+
+    <script>
+        async function enviar() {
+            const prompt = document.getElementById('prompt').value;
+            const display = document.getElementById('resultado');
+            
+            display.innerText = "Carregando...";
+
+            try {
+                const response = await fetch('http://localhost:3000/pergunta', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt })
+                });
+
+                const data = await response.json();
+                display.innerText = data.resposta || data.error;
+            } catch (err) {
+                display.innerText = "Erro na requisição.";
+            }
+        }
+    </script>
+</body>
+</html>
